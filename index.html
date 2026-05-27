@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>REQ-091 ARCHIVE NODE</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #070a0c;
+    color: #cfd6d6;
+    font-family: "Courier New", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .terminal {
+    width: 92%;
+    max-width: 780px;
+    border: 1px solid #1f2a2f;
+    padding: 28px;
+    background: linear-gradient(180deg, #0c1114, #070a0c);
+    box-shadow: 0 0 60px rgba(0,0,0,0.7);
+    position: relative;
+  }
+
+  .stamp {
+    color: #ff2d2d;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  .meta {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 25px;
+  }
+
+  .input {
+    width: 100%;
+    padding: 12px;
+    background: #05080a;
+    border: 1px solid #2a3338;
+    color: #dfe6e6;
+    font-family: monospace;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: #b30000;
+    border: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+
+  .log {
+    margin-top: 20px;
+    font-size: 12px;
+    opacity: 0.75;
+    border-left: 2px solid #ff2d2d;
+    padding-left: 12px;
+  }
+
+  .hidden {
+    display: none;
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid #2d0000;
+    background: rgba(255,0,0,0.05);
+  }
+
+  .warning {
+    color: #ff3b3b;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+  <div class="stamp">CLASSIFICATO // REQUIEM PROTOCOL</div>
+
+  <div class="meta">
+    CASE FILE: REQ-091<br>
+    STATUS: ARCHIVE CORRUPTED<br>
+    BIOHAZARD LEVEL: RESTRICTED
+  </div>
+
+  <div class="title">ACCESSO ARCHIVIO CONTAMINATO</div>
+  <div class="subtitle">
+    Il sistema richiede verifica manuale della chiave di decrittazione.
+  </div>
+
+  <input id="key" class="input" placeholder="INSERIRE CODICE DI ACCESSO" />
+  <button onclick="unlock()">VERIFICA INTEGRITÀ</button>
+
+  <div class="log">
+    > file segmenti danneggiati rilevati<br>
+    > metadati parzialmente oscurati<br> <br>
+   Suggerimento: la verità non è mai scritta chiaramente.
+  </div>
+
+  <div id="secret" class="hidden">
+    <div class="warning">ACCESSO CONVALIDATO</div>
+    <br>
+    “Non è stato contenuto. È stato solo spostato.”
+    <br><br>
+    FILE ATTIVATO: REQ-091 / INCIDENTE ORIGINE<br>
+    STATO: CONTAMINAZIONE NON CONFERMATA (CLASSIFICATO)
+  </div>
+
+</div>
+
+<script>
+  const SECRET = "ROBBY"; // chiave coerente con il dossier
+
+  function unlock() {
+    const val = document.getElementById("key").value.trim().toUpperCase();
+    const secret = document.getElementById("secret");
+
+    if (val === SECRET) {
+      secret.style.display = "block";
+    } else {
+      alert("ACCESSO NEGATO // INTEGRITÀ FALLITA");
+    }
+  }
+</script>
+
+</body>
+</html>
